@@ -1,0 +1,186 @@
+{
+  "name": "documind-synthetic-bilingual-v1",
+  "label": "synthetic retrieval dataset; not a benchmark",
+  "cases": [
+    {
+      "id": "case-01",
+      "question": "Kh?ch h?ng c? th? ??i tr? s?n ph?m ch?a m? trong bao nhi?u ng?y?",
+      "expected_answer": "Customers can return an unopened product within 30 days of purchase.",
+      "relevant_document": "return_policy.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-02",
+      "question": "When does the library open on weekdays?",
+      "expected_answer": "The library opens at eight in the morning on weekdays.",
+      "relevant_document": "library_hours.txt",
+      "relevant_page": 1,
+      "language": "en",
+      "answerable": true
+    },
+    {
+      "id": "case-03",
+      "question": "Ph?ng h?p B ch?a t?i ?a bao nhi?u ng??i?",
+      "expected_answer": "Meeting room B accommodates up to 12 people.",
+      "relevant_document": "meeting_room.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-04",
+      "question": "How often can employees receive a free reusable water bottle?",
+      "expected_answer": "Employees can receive one free reusable bottle each quarter.",
+      "relevant_document": "water_policy.txt",
+      "relevant_page": 1,
+      "language": "en",
+      "answerable": true
+    },
+    {
+      "id": "case-05",
+      "question": "B?i ?? xe d?nh cho kh?ch ? t?ng n?o?",
+      "expected_answer": "Visitor parking is on level P2 of the east garage.",
+      "relevant_document": "parking.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-06",
+      "question": "What time does the cafeteria start serving lunch?",
+      "expected_answer": "Lunch service starts at 11:30 a.m.",
+      "relevant_document": "lunch.txt",
+      "relevant_page": 1,
+      "language": "en",
+      "answerable": true
+    },
+    {
+      "id": "case-07",
+      "question": "Li?n h? b? ph?n h? tr? k? thu?t qua s? m?y l? n?o?",
+      "expected_answer": "Technical support can be reached at extension 4150.",
+      "relevant_document": "support.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-08",
+      "question": "Will the office be open on September 2?",
+      "expected_answer": "The office will be closed on September 2.",
+      "relevant_document": "holiday.txt",
+      "relevant_page": 1,
+      "language": "en",
+      "answerable": true
+    },
+    {
+      "id": "case-09",
+      "question": "Giao h?ng ti?u chu?n th??ng m?t bao l?u?",
+      "expected_answer": "Standard shipping normally takes three to five business days.",
+      "relevant_document": "shipping.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-10",
+      "question": "When is the guest Wi-Fi password changed?",
+      "expected_answer": "The guest Wi-Fi password changes on the first day of each month.",
+      "relevant_document": "wifi.txt",
+      "relevant_page": 1,
+      "language": "en",
+      "answerable": true
+    },
+    {
+      "id": "case-11",
+      "question": "Nh?n vi?n m?i ph?i ho?n th?nh ??o t?o an to?n trong th?i h?n n?o?",
+      "expected_answer": "New employees have two weeks to complete safety training.",
+      "relevant_document": "training.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-12",
+      "question": "Which bin should I use for cardboard?",
+      "expected_answer": "Cardboard belongs in the blue recycling bin.",
+      "relevant_document": "recycling.txt",
+      "relevant_page": 1,
+      "language": "en",
+      "answerable": true
+    },
+    {
+      "id": "case-13",
+      "question": "Chi ph? b?a ?n t? m?c n?o c?n ???c qu?n l? ph? duy?t?",
+      "expected_answer": "Meals costing more than 500,000 VND need manager approval.",
+      "relevant_document": "expense.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-14",
+      "question": "At what time are automatic data backups performed?",
+      "expected_answer": "Automatic backups run daily at 2 a.m.",
+      "relevant_document": "backup.txt",
+      "relevant_page": 1,
+      "language": "en",
+      "answerable": true
+    },
+    {
+      "id": "case-15",
+      "question": "What time does the community garden close during winter?",
+      "expected_answer": "The community garden closes at 6 p.m. in winter.",
+      "relevant_document": "garden.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-16",
+      "question": "B?o c?o s? c? an ninh qua ??a ch? email n?o?",
+      "expected_answer": "Security incidents should be reported to security@example.test.",
+      "relevant_document": "security.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-17",
+      "question": "B? s? c?u ???c ??t ? ??u?",
+      "expected_answer": "First-aid kits are beside the reception desk.",
+      "relevant_document": "first_aid.txt",
+      "relevant_page": 1,
+      "language": "vi",
+      "answerable": true
+    },
+    {
+      "id": "case-18",
+      "question": "What is the moon's official office opening time?",
+      "expected_answer": null,
+      "relevant_document": null,
+      "relevant_page": null,
+      "language": "en",
+      "answerable": false
+    },
+    {
+      "id": "case-19",
+      "question": "Th?nh ph? n?o ???c n?u l? th? ?? tr?n sao H?a?",
+      "expected_answer": null,
+      "relevant_document": null,
+      "relevant_page": null,
+      "language": "vi",
+      "answerable": false
+    },
+    {
+      "id": "case-20",
+      "question": "How many blue whales work at the reception desk?",
+      "expected_answer": null,
+      "relevant_document": null,
+      "relevant_page": null,
+      "language": "en",
+      "answerable": false
+    }
+  ]
+}

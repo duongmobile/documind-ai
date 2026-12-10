@@ -1,0 +1,107 @@
+{
+  "label": "synthetic demonstration corpus; not real-world evidence",
+  "documents": [
+    {
+      "filename": "return_policy.txt",
+      "text": "Customers may return an unopened product within 30 days of purchase.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "library_hours.txt",
+      "text": "Th? vi?n m? c?a l?c t?m gi? s?ng t? th? Hai ??n th? S?u.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "meeting_room.txt",
+      "text": "Meeting room B can accommodate up to 12 people.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "water_policy.txt",
+      "text": "Nh?n vi?n c? th? nh?n m?t chai n??c t?i s? d?ng mi?n ph? m?i qu?.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "parking.txt",
+      "text": "Visitor parking is located on level P2 of the east garage.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "lunch.txt",
+      "text": "C?ng tin ph?c v? b?a tr?a t? m??i m?t gi? ba m??i ??n m?t gi? chi?u.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "support.txt",
+      "text": "Technical support is available at extension 4150.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "holiday.txt",
+      "text": "V?n ph?ng s? ??ng c?a v?o ng?y Qu?c kh?nh 2 th?ng 9.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "shipping.txt",
+      "text": "Standard shipping usually takes three to five business days.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "wifi.txt",
+      "text": "M?t kh?u Wi-Fi kh?ch ???c thay ??i v?o ng?y ??u ti?n m?i th?ng.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "training.txt",
+      "text": "New employees must complete safety training within their first two weeks.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "recycling.txt",
+      "text": "Gi?y v? b?a carton c?n ???c b? v?o th?ng m?u xanh d??ng.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "expense.txt",
+      "text": "Meal expenses above 500,000 ??ng require manager approval.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "backup.txt",
+      "text": "Sao l?u d? li?u t? ??ng ???c th?c hi?n l?c hai gi? s?ng m?i ng?y.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "garden.txt",
+      "text": "V??n c?ng ??ng ??ng c?a l?c s?u gi? chi?u v?o m?a ??ng.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "security.txt",
+      "text": "Security incidents should be reported to security@example.test.",
+      "page": 1,
+      "synthetic": true
+    },
+    {
+      "filename": "first_aid.txt",
+      "text": "First-aid kits are kept beside the reception desk.",
+      "page": 1,
+      "synthetic": true
+    }
+  ]
+}

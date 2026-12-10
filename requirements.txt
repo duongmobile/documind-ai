@@ -1,0 +1,8 @@
+# Python 3.11+; direct dependencies pinned to a known compatible baseline.
+streamlit==1.41.1
+PyMuPDF==1.25.3
+openai==1.59.7
+sentence-transformers==3.4.1
+chromadb==1.5.5
+python-dotenv==1.0.1
+pytest==8.3.4

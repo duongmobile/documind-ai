@@ -1,0 +1,30 @@
+﻿.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/uploads/**
+!data/uploads/.gitkeep
+data/vector_db/**
+!data/vector_db/.gitkeep
+data/exports/**
+!data/exports/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+logs/**
+!logs/.gitkeep
+
+/data/model_cache/
+# Local secrets and credential material
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# SQLite sidecar files
+*.sqlite-*
+*.sqlite3-*
+*.db-*
