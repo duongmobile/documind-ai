@@ -1,32 +1,32 @@
-# Nghi?m thu Milestone 4 ? ??nh gi?, ki?m th? v? b?o m?t
+Nghiệm thu Milestone 4 – Đánh giá, kiểm thử và bảo mật
+Trạng thái: hoàn tất; chờ phê duyệt người dùng trước milestone tiếp theo.
 
-**Tr?ng th?i: ho?n t?t; ch? ph? duy?t ng??i d?ng tr??c milestone ti?p theo.**
+Kết quả
+Đã tạo bộ dữ liệu đánh giá tổng hợp song ngữ: 20 câu hỏi (17 answerable, 3 unanswerable) cùng corpus 17 tài liệu tổng hợp.
 
-## K?t qu?
+Đã đo retrieval offline bằng intfloat/multilingual-e5-base, revision d128750597153bb5987e10b1c3493a34e5a4502a, 768 chiều, CPU, Top-K=5; không gọi OpenAI. Đoạn cleanup Windows được sửa bằng cách đóng PersistentClient trong finally trước khi xóa thư mục tạm.
 
-- ?? t?o b? d? li?u ??nh gi? t?ng h?p song ng?: 20 c?u h?i (17 answerable, 3 unanswerable) c?ng corpus 17 t?i li?u t?ng h?p.
-- ?? ?o retrieval offline b?ng `intfloat/multilingual-e5-base`, revision `d128750597153bb5987e10b1c3493a34e5a4502a`, 768 chi?u, CPU, Top-K=5; kh?ng g?i OpenAI. ?o?n cleanup Windows ???c s?a b?ng c?ch ??ng PersistentClient trong `finally` tr??c khi x?a th? m?c t?m.
-- Metrics ?o ???c (ng?y 2026-12-08): Precision@5 **0.0588**, Recall@5 **0.2941**, MRR@5 **0.2471**, nDCG@5 **0.2581**, Top-1 accuracy **0.2353** tr?n 17 c?u tr? l?i ???c. Latency truy v?n trung b?nh **85.86 ms**, median **73.08 ms** tr?n 20 c?u. Ph?n nh?m MRR: EN **0.4571**, VI **0.1000**.
-- ??y l? k?t qu? y?u, ??c bi?t v?i truy v?n ti?ng Vi?t; c?n xem ??y l? ph?t hi?n c?n c?i thi?n, kh?ng ph?i th?nh t?ch ch?t l??ng. Corpus t?ng h?p nh? kh?ng cho ph?p k?t lu?n ngo?i t?p n?y. Ranking metrics kh?ng ?o ?? ??ng/?? an to?n c?a c?u tr? l?i; unanswerable cases kh?ng ???c ch?m ranking.
-- Metric/report ???c l?u v?o SQLite v? [`evaluation_report.md`](evaluation_report.md). B? ki?m th? metrics/dataset, Unicode v? app hi?n c?: **34 passed**. `compileall` th?nh c?ng. `pip check`: kh?ng c? dependency l?i.
-- R? so?t c?c b?: kh?ng t?m th?y chu?i kh?p v?i m?u credential ph? bi?n trong m? ngu?n/c?u h?nh/docs ?? qu?t; `logs/` ch? c? `.gitkeep`. `.gitignore` lo?i `.env`, uploads, vector DB, SQLite, logs, cache model v? m?i tr??ng Python kh?i chia s? th?ng th??ng.
-- T?i li?u demo, d?n ? thuy?t tr?nh v? 22 c?u h?i ph?ng v?n ?? th?m.
+Metrics đo được (ngày 2026-12-08): Precision@5 0.0588, Recall@5 0.2941, MRR@5 0.2471, nDCG@5 0.2581, Top-1 accuracy 0.2353 trên 17 câu trả lời được. Latency truy vấn trung bình 85.86 ms, median 73.08 ms trên 20 câu. Phân nhóm MRR: EN 0.4571, VI 0.1000.
 
-## Ki?m ch?ng t?i l?p
+Đây là kết quả yếu, đặc biệt với truy vấn tiếng Việt; cần xem đây là phát hiện cần cải thiện, không phải thành tích chất lượng. Corpus tổng hợp nhỏ không cho phép kết luận ngoài tập này. Ranking metrics không đo độ đúng/độ an toàn của câu trả lời; unanswerable cases không được chấm ranking.
 
-```powershell
+Metric/report được lưu vào SQLite và evaluation_report.md. Bộ kiểm thử metrics/dataset, Unicode và app hiện có: 34 passed. compileall thành công. pip check: không có dependency lỗi.
+
+Rà soát các bề mặt: không tìm thấy chuỗi khớp với mẫu credential phổ biến trong mã nguồn/cấu hình/docs đã quét; logs/ chỉ có .gitkeep. .gitignore loại .env, uploads, vector DB, SQLite, logs, cache model và môi trường Python khỏi chia sẻ thông thường.
+
+Tài liệu demo, dàn ý thuyết trình và 22 câu hỏi phỏng vấn đã thêm.
+
+Kiểm chứng tái lập
+
+powershell
 $env:HF_HUB_OFFLINE='1'
 $env:TRANSFORMERS_OFFLINE='1'
 .\.venv\Scripts\python.exe -m evaluation.evaluate --offline --top-k 5
 .\.venv\Scripts\python.exe -m compileall -q .
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m pip check
-```
+Phạm vi / rủi ro còn lại
+Đánh giá dùng dữ liệu tổng hợp, chạy trên một máy/CPU; chưa benchmark thực, chưa có đánh giá người dùng hoặc generation. Secret scan chỉ là tìm mẫu, không phải kiểm toán bảo mật toàn diện. Chưa có auth, encryption-at-rest, OCR, hiệu chỉnh ngưỡng abstention hay loại bỏ prompt injection. Không có OpenAI API request.
 
-## Ph?m vi / r?i ro c?n l?i
-
-??nh gi? d?ng d? li?u t?ng h?p, ch?y tr?n m?t m?y/CPU; ch?a benchmark th?c, ch?a c? ??nh gi? ng??i d?ng ho?c generation. Secret scan ch? l? t?m m?u, kh?ng ph?i ki?m to?n b?o m?t to?n di?n. Ch?a c? auth, encryption-at-rest, OCR, hi?u ch?nh ng??ng abstention hay lo?i b? prompt injection. Kh?ng c? OpenAI API request.
-
-## Quy?t ??nh
-
-Milestone 4 ho?n t?t. Kh?ng tri?n khai Milestone 5 ho?c thay ??i ngo?i ph?m vi tr??c khi ng??i d?ng ph? duy?t ri?ng.
+Quyết định
+Milestone 4 hoàn tất. Không triển khai Milestone 5 hoặc thay đổi ngoài phạm vi trước khi người dùng phê duyệt riêng.

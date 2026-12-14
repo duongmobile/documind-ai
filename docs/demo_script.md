@@ -1,20 +1,20 @@
-# K?ch b?n demo DocuMind AI (3?5 ph?t)
+# Kịch bản demo DocuMind AI (3–5 phút)
 
-## Tr??c bu?i demo
-- Kh?i ch?y `streamlit run app.py`; d?ng d? li?u t?ng h?p, kh?ng t?i t?i li?u ri?ng t?.
-- X?c nh?n E5 ?? c? trong cache. Gi? `OPENAI_ENABLED=false` ?? demo kh?ng c?n kh?a/API.
-- C? s?n PDF/TXT m?u c? n?i dung b?n ???c ph?p chia s?; n?u ch?a, d?ng b? d? li?u t?ng h?p trong `evaluation/` cho ph?n ??nh gi?.
+## Trước buổi demo
+- Khởi chạy `streamlit run app.py`; dùng dữ liệu tổng hợp, không tải tài liệu riêng tư.
+- Xác nhận E5 đã có trong cache. Giữ `OPENAI_ENABLED=false` để demo không cần khóa/API.
+- Có sẵn PDF/TXT mẫu có nội dung bạn được phép chia sẻ; nếu chưa, dùng bộ dữ liệu tổng hợp trong `evaluation/` cho phần đánh giá.
 
-## Lu?ng tr?nh di?n
-1. **B?i to?n (20 gi?y):** t?m th?ng tin trong t?i li?u d?i c?n ngu?n ?? ng??i d?ng t? ki?m tra.
-2. **Th? vi?n (45 gi?y):** t?i PDF c? text layer ho?c TXT UTF-8; ch? r? tr?ng th?i x? l?, trang v? ki?m tra ??u v?o. Cho th?y tr?ng th?i l?i ???c hi?n th? thay v? l?p ch? m?c m?t ph?n.
-3. **T?m ki?m (45 gi?y):** ??t c?u h?i c? th?, ?i?u ch?nh Top-K/l?c t?i li?u; m? k?t qu? ?? xem ?o?n, trang v? ?i?m t??ng ??ng.
-4. **Chat c? c?n c? (60 gi?y):** h?i c?ng c?u ??; ch? ra citation tr? t?i chunk hi?n h?nh. Gi?i th?ch l?ch s? kh?ng ???c d?ng thay b?ng ch?ng m?i. Khi OpenAI t?t, demo t?m ki?m v?n ho?t ??ng; kh?ng b?t d?ch v? live trong bu?i demo n?u ch?a ???c ??ng ? v? d? li?u/chi ph?.
-5. **??nh gi? (45 gi?y):** m? m?n h?nh Evaluation v? `docs/evaluation_report.md`; n?u ??y l? corpus t?ng h?p, retrieval-only, kh?ng ph?i benchmark th?c t? v? kh?ng ?o ?? ??ng c?u tr? l?i.
-6. **Ki?n tr?c/r?i ro (30 gi?y):** SQLite l? ngu?n chu?n cho text/citation; Chroma gi? vector; d? li?u c?c b?; app MVP ch?a c? x?c th?c hay m? h?a-at-rest.
+## Luồng trình diễn
+1. **Bài toán (20 giây):** tìm thông tin trong tài liệu dài, cần nguồn để người dùng tự kiểm tra.
+2. **Thư viện (45 giây):** tải PDF có text layer hoặc TXT UTF-8; chỉ rõ trạng thái xử lý, trang và kiểm tra đầu vào. Cho thấy trạng thái lỗi được hiển thị thay vì lập chỉ mục một phần.
+3. **Tìm kiếm (45 giây):** đặt câu hỏi cụ thể, điều chỉnh Top-K/lọc tài liệu; mở kết quả để xem đoạn, trang và điểm tương đồng.
+4. **Chat có căn cứ (60 giây):** hỏi câu có câu trả lời; chỉ ra citation trỏ tới chunk hiển thị. Giải thích lịch sử không được dùng thay bằng chứng mới. Khi OpenAI tắt, demo tìm kiếm vẫn hoạt động; không bật dịch vụ live trong buổi demo nếu chưa được đồng ý về dữ liệu/chi phí.
+5. **Đánh giá (45 giây):** mở màn hình Evaluation và `docs/evaluation_report.md`; nếu đây là corpus tổng hợp, retrieval-only, không phải benchmark thực tế và không đo độ đúng của câu trả lời.
+6. **Kiến trúc/rủi ro (30 giây):** SQLite là nguồn chuẩn cho text/citation; Chroma giữ vector; dữ liệu cục bộ; app MVP chưa có xác thực hay mã hóa-at-rest.
 
-## N?u c? s? c?
-- Model ch?a cache: b? qua truy xu?t live, tr?nh b?y report ?? ?o n?u c?; kh?ng tuy?n b? ?? ch?y th?nh c?ng n?u ch?a c? report.
-- T?p scan: gi?i th?ch ch?a c? OCR, d?ng m?u c? text layer.
-- Chat kh?ng c? kh?a: d?ng t?m ki?m v? n?u OpenAI opt-in; kh?ng nh?p kh?a v?o l?c demo.
-- D?ng d? li?u t?ng h?p thay t?i li?u nh?y c?m; x?a t?i li?u m?u sau demo.
+## Nếu có sự cố
+- Model chưa cache: bỏ qua truy xuất live, trình bày report đã đo nếu có; không tuyên bố đã chạy thành công nếu chưa có report.
+- Tệp scan: giải thích chưa có OCR, dùng mẫu có text layer.
+- Chat không có khóa: dùng tìm kiếm và nếu OpenAI opt-in; không nhập khóa vào lúc demo.
+- Dùng dữ liệu tổng hợp thay tài liệu nhạy cảm; xóa tài liệu mẫu sau demo.
