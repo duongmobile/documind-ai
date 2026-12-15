@@ -91,7 +91,7 @@ def run_evaluation(settings: Settings, top_k: int = 5) -> dict:
         "configuration": {"chunk_size": settings.chunk_size, "chunk_overlap": settings.chunk_overlap,
                           "embedding_prefixes": ["query: ", "passage: "], "normalized": True,
                           "distance": "cosine", "context_chars": settings.max_context_chars},
-        "notes": "Synthetic retrieval-only smoke evaluation; not a real-world benchmark. Unanswerable cases are not scored for ranking metrics. No generation or answer correctness measured.",
+        "notes": "Synthetic retrieval-only smoke evaluation; not a real-world benchmark. Dataset v2 restores Vietnamese Unicode and supersedes prior metrics affected by corrupted diacritics. Unanswerable cases are not scored for ranking metrics. No generation or answer correctness measured.",
     }
 
 

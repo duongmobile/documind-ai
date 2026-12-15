@@ -9,7 +9,7 @@
     },
     {
       "filename": "library_hours.txt",
-      "text": "Th? vi?n m? c?a l?c t?m gi? s?ng t? th? Hai ??n th? S?u.",
+      "text": "Thư viện mở cửa lúc tám giờ sáng từ thứ Hai đến thứ Sáu.",
       "page": 1,
       "synthetic": true
     },
@@ -21,7 +21,7 @@
     },
     {
       "filename": "water_policy.txt",
-      "text": "Nh?n vi?n c? th? nh?n m?t chai n??c t?i s? d?ng mi?n ph? m?i qu?.",
+      "text": "Nhân viên có thể nhận một chai nước tái sử dụng miễn phí mỗi quý.",
       "page": 1,
       "synthetic": true
     },
@@ -33,7 +33,7 @@
     },
     {
       "filename": "lunch.txt",
-      "text": "C?ng tin ph?c v? b?a tr?a t? m??i m?t gi? ba m??i ??n m?t gi? chi?u.",
+      "text": "Căng tin phục vụ bữa trưa từ mười một giờ ba mươi đến một giờ chiều.",
       "page": 1,
       "synthetic": true
     },
@@ -45,7 +45,7 @@
     },
     {
       "filename": "holiday.txt",
-      "text": "V?n ph?ng s? ??ng c?a v?o ng?y Qu?c kh?nh 2 th?ng 9.",
+      "text": "Văn phòng sẽ đóng cửa vào ngày Quốc khánh 2 tháng 9.",
       "page": 1,
       "synthetic": true
     },
@@ -57,7 +57,7 @@
     },
     {
       "filename": "wifi.txt",
-      "text": "M?t kh?u Wi-Fi kh?ch ???c thay ??i v?o ng?y ??u ti?n m?i th?ng.",
+      "text": "Mật khẩu Wi-Fi khách được thay đổi vào ngày đầu tiên mỗi tháng.",
       "page": 1,
       "synthetic": true
     },
@@ -69,25 +69,25 @@
     },
     {
       "filename": "recycling.txt",
-      "text": "Gi?y v? b?a carton c?n ???c b? v?o th?ng m?u xanh d??ng.",
+      "text": "Giấy và bìa carton cần được bỏ vào thùng màu xanh dương.",
       "page": 1,
       "synthetic": true
     },
     {
       "filename": "expense.txt",
-      "text": "Meal expenses above 500,000 ??ng require manager approval.",
+      "text": "Chi phí bữa ăn trên 500.000 đồng cần được quản lý phê duyệt.",
       "page": 1,
       "synthetic": true
     },
     {
       "filename": "backup.txt",
-      "text": "Sao l?u d? li?u t? ??ng ???c th?c hi?n l?c hai gi? s?ng m?i ng?y.",
+      "text": "Sao lưu dữ liệu tự động được thực hiện lúc hai giờ sáng mỗi ngày.",
       "page": 1,
       "synthetic": true
     },
     {
       "filename": "garden.txt",
-      "text": "V??n c?ng ??ng ??ng c?a l?c s?u gi? chi?u v?o m?a ??ng.",
+      "text": "Vườn cộng đồng đóng cửa lúc sáu giờ chiều vào mùa đông.",
       "page": 1,
       "synthetic": true
     },

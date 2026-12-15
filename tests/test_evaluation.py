@@ -1,4 +1,5 @@
 ﻿import json
+import re
 from pathlib import Path
 
 import pytest
@@ -34,6 +35,7 @@ def test_synthetic_bilingual_dataset_has_twenty_labeled_cases():
     root = Path(__file__).parents[1] / "evaluation"
     dataset = json.loads((root / "dataset.json").read_text(encoding="utf-8"))
     corpus = json.loads((root / "synthetic_corpus.json").read_text(encoding="utf-8"))
+    assert dataset["name"] == "documind-synthetic-bilingual-v2"
     assert len(dataset["cases"]) == 20
     assert {case["language"] for case in dataset["cases"]} == {"vi", "en"}
     assert sum(case["answerable"] for case in dataset["cases"]) == 17
@@ -44,3 +46,21 @@ def test_synthetic_bilingual_dataset_has_twenty_labeled_cases():
     assert all(case["relevant_document"] in {doc["filename"] for doc in corpus["documents"]}
                for case in dataset["cases"] if case["answerable"])
     assert all(doc["synthetic"] for doc in corpus["documents"])
+
+def test_vietnamese_evaluation_text_preserves_unicode():
+    root = Path(__file__).parents[1] / "evaluation"
+    dataset = json.loads((root / "dataset.json").read_text(encoding="utf-8"))
+    corpus = json.loads((root / "synthetic_corpus.json").read_text(encoding="utf-8"))
+
+    vietnamese_questions = [case["question"] for case in dataset["cases"] if case["language"] == "vi"]
+    assert all(any(ord(character) > 127 for character in question) for question in vietnamese_questions)
+    assert all(not re.search(r"\w\?\w|\?\?", question)
+               for question in vietnamese_questions)
+
+    vietnamese_documents = [document["text"] for document in corpus["documents"]
+                            if document["filename"] in {
+                                "library_hours.txt", "water_policy.txt", "lunch.txt", "holiday.txt",
+                                "wifi.txt", "recycling.txt", "expense.txt", "backup.txt", "garden.txt",
+                            }]
+    assert all(any(ord(character) > 127 for character in text) for text in vietnamese_documents)
+    assert all(not re.search(r"\w\?\w|\?\?", text) for text in vietnamese_documents)

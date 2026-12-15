@@ -1,10 +1,10 @@
 {
-  "name": "documind-synthetic-bilingual-v1",
-  "label": "synthetic retrieval dataset; not a benchmark",
+  "name": "documind-synthetic-bilingual-v2",
+  "label": "synthetic retrieval dataset with restored Vietnamese Unicode; not a benchmark",
   "cases": [
     {
       "id": "case-01",
-      "question": "Kh?ch h?ng c? th? ??i tr? s?n ph?m ch?a m? trong bao nhi?u ng?y?",
+      "question": "Khách hàng có thể đổi trả sản phẩm chưa mở trong bao nhiêu ngày?",
       "expected_answer": "Customers can return an unopened product within 30 days of purchase.",
       "relevant_document": "return_policy.txt",
       "relevant_page": 1,
@@ -22,7 +22,7 @@
     },
     {
       "id": "case-03",
-      "question": "Ph?ng h?p B ch?a t?i ?a bao nhi?u ng??i?",
+      "question": "Phòng họp B chứa tối đa bao nhiêu người?",
       "expected_answer": "Meeting room B accommodates up to 12 people.",
       "relevant_document": "meeting_room.txt",
       "relevant_page": 1,
@@ -40,7 +40,7 @@
     },
     {
       "id": "case-05",
-      "question": "B?i ?? xe d?nh cho kh?ch ? t?ng n?o?",
+      "question": "Bãi đỗ xe dành cho khách ở tầng nào?",
       "expected_answer": "Visitor parking is on level P2 of the east garage.",
       "relevant_document": "parking.txt",
       "relevant_page": 1,
@@ -58,7 +58,7 @@
     },
     {
       "id": "case-07",
-      "question": "Li?n h? b? ph?n h? tr? k? thu?t qua s? m?y l? n?o?",
+      "question": "Liên hệ bộ phận hỗ trợ kỹ thuật qua số máy lẻ nào?",
       "expected_answer": "Technical support can be reached at extension 4150.",
       "relevant_document": "support.txt",
       "relevant_page": 1,
@@ -76,7 +76,7 @@
     },
     {
       "id": "case-09",
-      "question": "Giao h?ng ti?u chu?n th??ng m?t bao l?u?",
+      "question": "Giao hàng tiêu chuẩn thường mất bao lâu?",
       "expected_answer": "Standard shipping normally takes three to five business days.",
       "relevant_document": "shipping.txt",
       "relevant_page": 1,
@@ -94,7 +94,7 @@
     },
     {
       "id": "case-11",
-      "question": "Nh?n vi?n m?i ph?i ho?n th?nh ??o t?o an to?n trong th?i h?n n?o?",
+      "question": "Nhân viên mới phải hoàn thành đào tạo an toàn trong thời hạn nào?",
       "expected_answer": "New employees have two weeks to complete safety training.",
       "relevant_document": "training.txt",
       "relevant_page": 1,
@@ -112,7 +112,7 @@
     },
     {
       "id": "case-13",
-      "question": "Chi ph? b?a ?n t? m?c n?o c?n ???c qu?n l? ph? duy?t?",
+      "question": "Chi phí bữa ăn từ mức nào cần được quản lý phê duyệt?",
       "expected_answer": "Meals costing more than 500,000 VND need manager approval.",
       "relevant_document": "expense.txt",
       "relevant_page": 1,
@@ -130,7 +130,7 @@
     },
     {
       "id": "case-15",
-      "question": "What time does the community garden close during winter?",
+      "question": "Vườn cộng đồng đóng cửa lúc mấy giờ vào mùa đông?",
       "expected_answer": "The community garden closes at 6 p.m. in winter.",
       "relevant_document": "garden.txt",
       "relevant_page": 1,
@@ -139,7 +139,7 @@
     },
     {
       "id": "case-16",
-      "question": "B?o c?o s? c? an ninh qua ??a ch? email n?o?",
+      "question": "Báo cáo sự cố an ninh qua địa chỉ email nào?",
       "expected_answer": "Security incidents should be reported to security@example.test.",
       "relevant_document": "security.txt",
       "relevant_page": 1,
@@ -148,7 +148,7 @@
     },
     {
       "id": "case-17",
-      "question": "B? s? c?u ???c ??t ? ??u?",
+      "question": "Bộ sơ cứu được đặt ở đâu?",
       "expected_answer": "First-aid kits are beside the reception desk.",
       "relevant_document": "first_aid.txt",
       "relevant_page": 1,
@@ -166,7 +166,7 @@
     },
     {
       "id": "case-19",
-      "question": "Th?nh ph? n?o ???c n?u l? th? ?? tr?n sao H?a?",
+      "question": "Thành phố nào được nêu là thủ đô trên sao Hỏa?",
       "expected_answer": null,
       "relevant_document": null,
       "relevant_page": null,
