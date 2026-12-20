@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from evaluation.metrics import ndcg_at_k, precision_at_k, recall_at_k, reciprocal_rank_at_k
+from evaluation.metrics import abstention_metrics, ndcg_at_k, precision_at_k, recall_at_k, reciprocal_rank_at_k
 
 
 def test_ranking_metrics_known_order():
@@ -64,3 +64,19 @@ def test_vietnamese_evaluation_text_preserves_unicode():
                             }]
     assert all(any(ord(character) > 127 for character in text) for text in vietnamese_documents)
     assert all(not re.search(r"\w\?\w|\?\?", text) for text in vietnamese_documents)
+
+def test_abstention_threshold_reports_false_accepts_and_coverage():
+    cases = [
+        {"answerable": True, "max_score": .9},
+        {"answerable": True, "max_score": .4},
+        {"answerable": False, "max_score": .7},
+        {"answerable": False, "max_score": None},
+    ]
+    result = abstention_metrics(cases, .6)
+    assert result == {
+        "threshold": .6, "true_accept": 1, "false_accept": 1,
+        "true_abstain": 1, "false_abstain": 1,
+        "answer_coverage": .5, "unanswerable_rejection_rate": .5,
+    }
+    with pytest.raises(ValueError):
+        abstention_metrics(cases, 1.1)

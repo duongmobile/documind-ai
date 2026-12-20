@@ -59,3 +59,16 @@ def test_no_context_never_calls_provider(results):
     generator = StubGenerator("x")
     assert RAGPipeline(StubRetriever(*results), generator, max_context_chars=2).ask("Q").answer == INSUFFICIENT
     assert generator.context is None
+
+def test_retrieval_score_floor_abstains_before_calling_generator():
+    generator = StubGenerator(json.dumps({"answer": "Claim", "source_ids": ["known"]}))
+    weak = RetrievedChunk(source("weak").chunk, .35)
+    result = RAGPipeline(StubRetriever(weak), generator, min_retrieval_score=.5).ask("Q")
+    assert result.insufficient_evidence and result.answer == INSUFFICIENT
+    assert generator.context is None
+
+
+def test_retrieval_score_floor_keeps_evidence_at_boundary():
+    generator = StubGenerator(json.dumps({"answer": "Supported", "source_ids": ["known"]}))
+    result = RAGPipeline(StubRetriever(source()), generator, min_retrieval_score=.9).ask("Q")
+    assert result.answer == "Supported" and not result.insufficient_evidence

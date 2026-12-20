@@ -19,7 +19,7 @@ from core.vector_store import ChromaVectorStore
 from database.db import Database
 from services.document_service import DocumentService
 from core.retrieval import Retriever
-from .metrics import ndcg_at_k, precision_at_k, recall_at_k, reciprocal_rank_at_k
+from .metrics import abstention_metrics, ndcg_at_k, precision_at_k, recall_at_k, reciprocal_rank_at_k
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger("documind.evaluation")
@@ -31,6 +31,7 @@ def run_evaluation(settings: Settings, top_k: int = 5) -> dict:
     profile = EmbeddingProfile(settings.embedding_model, settings.embedding_revision, settings.embedding_dimension)
     latencies = []
     answerable_rows = []
+    scored_cases = []
     with tempfile.TemporaryDirectory(prefix="documind-eval-") as temporary:
         work = Path(temporary)
         db = Database(work / "evaluation.sqlite3")
@@ -51,6 +52,9 @@ def run_evaluation(settings: Settings, top_k: int = 5) -> dict:
                 started = time.perf_counter()
                 hits = retriever.retrieve(case["question"], top_k)
                 latencies.append((time.perf_counter() - started) * 1000)
+                max_score = hits[0].score if hits else None
+                scored_cases.append({"id": case["id"], "answerable": case["answerable"],
+                                     "language": case["language"], "max_score": max_score})
                 if case["answerable"]:
                     relevant_id = document_ids[case["relevant_document"]]
                     relevant = {relevant_id}
@@ -62,6 +66,7 @@ def run_evaluation(settings: Settings, top_k: int = 5) -> dict:
                         "mrr": reciprocal_rank_at_k(ranked, relevant, top_k),
                         "ndcg": ndcg_at_k(ranked, relevant, top_k),
                         "top_document": hits[0].chunk.document_name if hits else None,
+                        "max_similarity": max_score,
                         "correct_top1": bool(hits and hits[0].chunk.document_id == relevant_id),
                         "latency_ms": latencies[-1],
                         "language": case["language"],
@@ -74,6 +79,18 @@ def run_evaluation(settings: Settings, top_k: int = 5) -> dict:
     for language in sorted({row["language"] for row in answerable_rows}):
         subset = [row for row in answerable_rows if row["language"] == language]
         by_language[language] = {metric: mean(metric, subset) for metric in ("precision", "recall", "mrr", "ndcg")}
+    score_thresholds = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    abstention_curve = [abstention_metrics(scored_cases, threshold) for threshold in score_thresholds]
+    score_summary = {}
+    for label, answerable in (("answerable", True), ("unanswerable", False)):
+        scores = [case["max_score"] for case in scored_cases
+                  if case["answerable"] is answerable and case["max_score"] is not None]
+        score_summary[label] = {
+            "count": len(scores),
+            "min": round(min(scores), 4) if scores else None,
+            "mean": round(statistics.fmean(scores), 4) if scores else None,
+            "max": round(max(scores), 4) if scores else None,
+        }
     return {
         "dataset": dataset["name"], "synthetic": True, "openai_called": False,
         "model": settings.embedding_model, "revision": settings.embedding_revision,
@@ -87,11 +104,15 @@ def run_evaluation(settings: Settings, top_k: int = 5) -> dict:
         "latency_ms_mean_all_cases": round(statistics.fmean(latencies), 2) if latencies else 0.0,
         "latency_ms_p50_all_cases": round(statistics.median(latencies), 2) if latencies else 0.0,
         "by_question_language": by_language,
+        "max_similarity_by_answerability": score_summary,
+        "abstention_threshold_analysis": abstention_curve,
+        "abstention_cases": scored_cases,
         "details": answerable_rows,
         "configuration": {"chunk_size": settings.chunk_size, "chunk_overlap": settings.chunk_overlap,
                           "embedding_prefixes": ["query: ", "passage: "], "normalized": True,
-                          "distance": "cosine", "context_chars": settings.max_context_chars},
-        "notes": "Synthetic retrieval-only smoke evaluation; not a real-world benchmark. Dataset v2 restores Vietnamese Unicode and supersedes prior metrics affected by corrupted diacritics. Unanswerable cases are not scored for ranking metrics. No generation or answer correctness measured.",
+                          "distance": "cosine", "context_chars": settings.max_context_chars,
+                          "configured_application_min_retrieval_score": settings.min_retrieval_score},
+        "notes": "Ranking metrics use raw retrieval before the optional application score floor. Threshold outcomes are a synthetic diagnostic only, not calibrated for production. This small synthetic corpus is not a real-world benchmark. Unanswerable cases are excluded from ranking metrics. No generation or answer correctness measured.",
     }
 
 

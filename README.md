@@ -79,6 +79,6 @@ Chưa có OCR, hybrid search, reranking, benchmark dữ liệu thực, multi-use
 - Kịch bản demo 3–5 phút: [`docs/demo_script.md`](docs/demo_script.md).
 - 8–10 slide thuyết trình: [`docs/presentation_outline.md`](docs/presentation_outline.md).
 - Câu hỏi và trả lời kỹ thuật: [`docs/interview_preparation.md`](docs/interview_preparation.md).
-- Trạng thái nghiệm thu: [`docs/acceptance_m2.md`](docs/acceptance_m2.md), [`docs/acceptance_m3.md`](docs/acceptance_m3.md), [`docs/acceptance_m4.md`](docs/acceptance_m4.md).
+- Trạng thái nghiệm thu: [`docs/acceptance_m2.md`](docs/acceptance_m2.md), [`docs/acceptance_m3.md`](docs/acceptance_m3.md), [`docs/acceptance_m4.md`](docs/acceptance_m4.md), [`docs/acceptance_m6.md`](docs/acceptance_m6.md).
 
 Không tạo commit hoặc push GitHub trong các milestone này.

@@ -28,3 +28,13 @@ logs/**
 *.sqlite-*
 *.sqlite3-*
 *.db-*
+# Prevent local environment variants and database backups from being committed
+.env.*
+!.env.example
+*.sql.bak
+*.bak
+*.backup
+*.dump
+*.sql.gz
+*.dump.gz
+backup.sql

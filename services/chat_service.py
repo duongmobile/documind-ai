@@ -37,5 +37,6 @@ def create_services(settings: Settings) -> LocalServices:
     generator = OpenAIAnswerGenerator(
         settings.openai_api_key, settings.openai_model, enabled=settings.openai_enabled,
     )
-    chat = RAGPipeline(search, generator, settings.top_k, settings.max_context_chars)
+    chat = RAGPipeline(search, generator, settings.top_k, settings.max_context_chars,
+                        settings.min_retrieval_score)
     return LocalServices(db, documents, search, chat)

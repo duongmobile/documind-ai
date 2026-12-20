@@ -7,6 +7,11 @@ ROOT_DIR = Path(__file__).resolve().parent
 DEFAULT_EMBEDDING_REVISION = "d128750597153bb5987e10b1c3493a34e5a4502a"
 
 
+def _optional_float(name: str) -> float | None:
+    value = os.getenv(name, "").strip()
+    return float(value) if value else None
+
+
 def _path(name: str, default: str) -> Path:
     path = Path(os.getenv(name, default))
     return path if path.is_absolute() else ROOT_DIR / path
@@ -26,6 +31,7 @@ class Settings:
     chunk_overlap: int = 120
     min_chunk_length: int = 1
     top_k: int = 5
+    min_retrieval_score: float | None = None
     max_file_size_mb: int = 25
     max_context_chars: int = 12_000
     upload_path: Path = ROOT_DIR / "data/uploads"
@@ -37,6 +43,8 @@ class Settings:
             raise ValueError("Cấu hình kích thước đoạn không hợp lệ.")
         if not 1 <= self.top_k <= 100 or min(self.max_file_size_mb, self.embedding_dimension) < 1:
             raise ValueError("TOP_K, dung lượng tệp hoặc kích thước vector không hợp lệ.")
+        if self.min_retrieval_score is not None and not 0.0 <= self.min_retrieval_score <= 1.0:
+            raise ValueError("MIN_RETRIEVAL_SCORE must be between 0 and 1.")
         if self.max_context_chars < 2:
             raise ValueError("MAX_CONTEXT_CHARS phải từ 2 trở lên.")
 
@@ -56,6 +64,7 @@ class Settings:
             chunk_overlap=int(os.getenv("CHUNK_OVERLAP", "120")),
             min_chunk_length=int(os.getenv("MIN_CHUNK_LENGTH", "1")),
             top_k=int(os.getenv("TOP_K", "5")),
+            min_retrieval_score=_optional_float("MIN_RETRIEVAL_SCORE"),
             max_file_size_mb=int(os.getenv("MAX_FILE_SIZE_MB", "25")),
             max_context_chars=int(os.getenv("MAX_CONTEXT_CHARS", "12000")),
             upload_path=_path("UPLOAD_PATH", "data/uploads"),
